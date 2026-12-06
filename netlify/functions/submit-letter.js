@@ -67,6 +67,9 @@ export async function handler(event) {
     );
 
     if (!check.ok) {
+      const details = await check.text();
+      console.error("Supabase check failed:", check.status, details);
+
       return json(502, {
         error: "Database bilan bog'lanib bo'lmadi.",
       });
